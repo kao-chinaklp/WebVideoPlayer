@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-cn">
+<head>
+    <link href="https://vjs.zencdn.net/8.23.3/video-js.css" rel="stylesheet" />
+    <link href="main.css" rel="stylesheet" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://vjs.zencdn.net/8.23.3/video.min.js" defer></script>
+    <script src="./main.js" defer></script>
+    <title>放映室</title>
+</head>
+<body>
+    <div class="video-container">
+        <video id="my-player" class="video-js vjs-default-skin vjs-big-play-centered" autoplay muted controls></video>
+        <div class="sidebar">
+            <div class="sidebar-chats">
+            </div>
+            <div class="sidebar-controls">
+                <textarea id="message-input"></textarea>
+                <div class="sidebar-control-buttons">
+                    <button id="sendMessage" onclick="sendMessage()">发送</button>
+                    <button id="changeVideo" onclick="openModal()">切换视频</button>
+                </div>
+            </div>
+        </div>
+        <div id="modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <input id="urlInput" placeholder="输入视频链接" style="width:300px">
+                <button onclick="submitUrl()">提交</button>
+            </div>
+        </div>
+
+        <div id="loginModal" class="modal">
+            <div class="modal-content login-modal-content">
+                <h2>欢迎使用放映室</h2>
+                <input id="usernameInput" type="text" placeholder="请输入用户名" maxlength="20">
+                <span id="loginError" class="login-error"></span>
+                <button id="loginBtn" onclick="handleLogin()">进入</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

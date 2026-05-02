@@ -1,0 +1,317 @@
+html, body{
+    margin: 0;
+    padding: 0;
+}
+
+.video-container{
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+.video-js{
+    flex: 0 0 85%;
+    width: 85%;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    max-width: 85%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Video.js Control-Bar Style */
+.vjs-control-bar {
+    height: 30px !important;
+    background: transparent !important;
+    transition: height 0.3s ease, background 0.3s ease, font-size 0.3s ease;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    font-size: 12px;
+}
+
+.video-js:hover .vjs-control-bar {
+    height: 50px !important;
+    background: transparent !important;
+    font-size: 16px;
+}
+
+.vjs-control-bar::before {
+    background: transparent !important;
+}
+
+.vjs-control-bar > * {
+    background: transparent !important;
+    transition: font-size 0.3s ease;
+}
+
+.vjs-control-bar .vjs-button {
+    transition: font-size 0.5s ease;
+    font-size: 12px;
+}
+
+.video-js:hover .vjs-control-bar .vjs-button {
+    font-size: 16px;
+}
+
+.vjs-time-control {
+    font-size: inherit;
+    transition: font-size 0.3s ease;
+}
+
+.vjs-progress-control {
+    transition: height 0.2s ease;
+}
+
+.sidebar{
+    flex: 0 0 15%;
+    height: 100%;
+    background: pink;
+    color: white;
+}
+
+.sidebar-chats{
+    width: 100%;
+    height: 80%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    background: #232323;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    scrollbar-gutter: stable;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+    transition: scrollbar-color 0.3s ease;
+    font-size: small;
+}
+
+.sidebar-chats:hover{
+    scrollbar-color: #666 #232323;
+}
+
+.sidebar-chats::-webkit-scrollbar{
+    width: 8px;
+}
+
+.sidebar-chats::-webkit-scrollbar-track{
+    background: #232323;
+}
+
+.sidebar-chats::-webkit-scrollbar-thumb{
+    background: transparent;
+    border-radius: 999px;
+    border: 2px solid #232323;
+    transition: background 0.3s ease;
+}
+
+.sidebar-chats:hover::-webkit-scrollbar-thumb{
+    background: #666;
+}
+
+.sidebar-chats::-webkit-scrollbar-thumb:hover{
+    background: #777;
+}
+
+.message{
+    max-width: 70%;
+    padding: 8px 12px;
+    border-radius: 5px;
+    margin: 3px 0;
+    white-space: pre-line;
+    word-break: break-word;
+}
+
+.me{
+    align-self: flex-end;
+    background-color: gray;
+    color: white;
+}
+
+.other{
+    align-self: flex-start;
+    background-color: gray;
+    color: white;
+}
+
+.system{
+    align-self: center;
+    color: #777777;
+}
+
+.sidebar-controls{
+    width: 100%;
+    height: 20%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    background: #232323;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.sidebar-controls textarea{
+    flex: 1;
+    height: 75%;
+    width: 100%;
+    padding: 10px;
+    resize: none;
+    outline: none;
+    background: none;
+    color: white;
+    border-radius: 5px;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.sidebar-control-buttons{
+    display: flex;
+    gap: 10px;
+}
+
+.sidebar-control-buttons button{
+    flex: 1;
+    height: 36px;
+    padding: 0 10px;
+    background: black;
+    color: white;
+    cursor: pointer;
+}
+
+#changeVideo{
+    display: none;
+}
+
+.modal{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content{
+    background: #232323;
+    padding: 20px;
+}
+
+.login-modal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 300px;
+    border-radius: 8px;
+    background: #1e1f24;
+    border: 1px solid #2a2f3a;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+.login-modal-content h2 {
+    margin: 0;
+    text-align: center;
+    color: #f5f7fa;
+}
+
+.login-modal-content input {
+    padding: 10px;
+    border: 1px solid #3a4150;
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+    background: #12141a;
+    color: #e6eaf0;
+}
+
+.login-modal-content input::placeholder {
+    color: #8b93a7;
+}
+
+.login-modal-content input:focus {
+    border-color: #5b8cff;
+    box-shadow: 0 0 0 3px rgba(91, 140, 255, 0.25);
+}
+
+.login-error {
+    color: #ff8f9d;
+    font-size: 12px;
+    min-height: 18px;
+    text-align: center;
+}
+
+.login-modal-content button {
+    padding: 10px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s ease;
+}
+
+.login-modal-content button:hover {
+    background: #2563eb;
+}
+
+.login-modal-content button:active {
+    transform: scale(0.98);
+}
+
+/* 登入模态框默认显示 */
+#loginModal {
+    display: flex;
+    background: rgba(0, 0, 0, 0.78);
+}
+
+/* 响应式设计 - 竖屏模式 */
+@media (max-width: 768px), (orientation: portrait) {
+    .video-container{
+        flex-direction: column;
+        height: 100vh;
+        width: 100vw;
+    }
+
+    .video-js{
+        flex: 0 0 auto;
+        width: 100%;
+        height: 56.25vw;
+        max-width: 100%;
+        aspect-ratio: 16 / 9;
+    }
+
+    .sidebar{
+        flex: 1 1 auto;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    .sidebar-chats{
+        height: 70%;
+    }
+
+    .sidebar-controls{
+        height: 30%;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar-controls textarea{
+        font-size: 14px;
+    }
+
+    .sidebar-control-buttons button{
+        height: 40px;
+        font-size: 12px;
+    }
+}
+
